@@ -64,6 +64,8 @@ match-curriculos-vagas/
 ├── medir_tempo.py             # tempo de processamento por currículo (RNF01)
 ├── popular_vagas.py           # cadastra vagas do dataset no banco
 ├── popular_curriculos.py      # cadastra currículos do dataset no banco (aba Vaga → Currículos)
+├── testar_cobertura.py        # mostra que o antigo fator de confiança não alterava os resultados
+├── notebooks/                 # notebooks de testes do pré-processamento
 ├── tests/test_matcher.py      # testes unitários (pytest)
 └── requirements.txt
 ```
@@ -73,7 +75,8 @@ match-curriculos-vagas/
 ## Pré-requisitos
 
 - Python 3.10+
-- PostgreSQL rodando localmente (ou via Docker)
+- GPU com CUDA (opcional, recomendada apenas para o ajuste fino do SBERT)
+- PostgreSQL (opcional — por padrão o sistema usa SQLite, sem configuração)
 
 ---
 
@@ -96,9 +99,11 @@ pip install -r requirements.txt
 python -m spacy download pt_core_news_sm
 python -m spacy download en_core_web_sm
 
-# 5. Configure as variáveis de ambiente
-cp .env.example .env
-# Edite o .env com a URL do seu banco PostgreSQL
+# 5. Banco de dados (opcional)
+# Por padrão é criado um SQLite (resume_matcher.db) na raiz do projeto.
+# Para usar PostgreSQL, defina a variável de ambiente DATABASE_URL:
+export DATABASE_URL=postgresql://usuario:senha@localhost:5432/resume_matcher   # Linux/macOS
+set DATABASE_URL=postgresql://usuario:senha@localhost:5432/resume_matcher      # Windows (cmd)
 ```
 
 ---
@@ -110,10 +115,23 @@ adaptada para o português brasileiro, mais um complemento de ferramentas que a 
 não cobre (`src/extraction/complemento_skills.py`).
 
 - `data/esco/digitalSkillsCollection_ptbr.csv` — versão adaptada (obrigatória, já no repositório)
-- `data/esco/digitalSkillsCollection_en.csv` — rótulos em inglês (recomendada, porque os
-  datasets estão em inglês). Baixe em https://esco.ec.europa.eu/en/use-esco/download.
+- `data/esco/digitalSkillsCollection_en.csv` — rótulos em inglês (já no repositório; usados
+  porque os datasets estão em inglês)
 
 Para conferir: `python -m src.extraction.skills_extractor`
+
+## Dados brutos
+
+Os datasets não estão no repositório. Baixe-os do Kaggle (links na seção Dataset) e coloque em `data/raw/`:
+
+| Arquivo | Origem |
+|---|---|
+| `resume_data.csv` | Resume Dataset |
+| `postings.csv` | LinkedIn Software Engineering Jobs |
+| `job_postings.csv`, `job_summary.csv`, `job_skills.csv` | Data Science Job Postings and Skills |
+
+O modelo ajustado (`models/sbert_finetuned/`) também não está no repositório, por ser grande demais.
+Gere-o com `finetune_sbert.py`; sem ele, a aplicação usa o modelo base, sem ajuste, e os scores do SBERT mudam.
 
 ## Reproduzindo o pipeline
 
@@ -135,19 +153,14 @@ de anotada: ela sortearia pares diferentes.
 
 ## Banco de dados
 
-```bash
-# Crie o banco no PostgreSQL
-psql -U postgres -c "CREATE DATABASE resume_matcher;"
+Sem configuração, o sistema usa SQLite (`resume_matcher.db`), criado no primeiro start.
+Para PostgreSQL, crie o banco e defina `DATABASE_URL` (passo 5 da instalação):
 
-# As tabelas são criadas automaticamente no primeiro start da aplicação
+```bash
+psql -U postgres -c "CREATE DATABASE resume_matcher;"
 ```
 
-> **Dica:** Para usar **SQLite** em desenvolvimento (sem PostgreSQL), altere o `.env`:
-> ```
-> DATABASE_URL=sqlite:///./resume_matcher.db
-> ```
-> E instale o driver: não precisa — SQLite já vem com Python.
-> Mas mude `psycopg2-binary` por `aiosqlite` no `requirements.txt`.
+As tabelas são criadas automaticamente no primeiro start da aplicação.
 
 ---
 

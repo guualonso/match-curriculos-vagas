@@ -5,6 +5,7 @@ import { setupMatch } from './modules/match.js';
 import { carregarOpcoesVagas, setupVagaCurriculos } from './modules/vaga_curriculos.js';
 import { carregarUltimosHistoricos, setupHistorico } from './modules/historico.js';
 import { carregarCurriculos, setupCurriculos } from './modules/curriculos.js';
+import { aplicarIcones } from './modules/icones.js';
 
 function setupNavegacao() {
   qsa('.nav-btn').forEach(btn => {
@@ -26,6 +27,7 @@ function setupNavegacao() {
 }
 
 async function init() {
+  aplicarIcones();
   setupNavegacao();
   setupMatch();
   setupVagas();

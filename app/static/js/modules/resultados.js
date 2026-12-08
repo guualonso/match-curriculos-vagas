@@ -1,3 +1,4 @@
+import { icone } from './icones.js';
 import { renderBreakdown, renderSkillsGrid, renderScoreCircle } from './render.js';
 
 export function renderScoresDuplos(item, tamanho = '') {
@@ -9,7 +10,7 @@ export function renderScoresDuplos(item, tamanho = '') {
 }
 
 export function renderSeloMetodos(metodos = []) {
-  if (metodos.length === 2) return '<span class="selo-metodos ambos">✔ Compatível pelos dois métodos</span>';
+  if (metodos.length === 2) return `<span class="selo-metodos ambos">${icone('check-check')} Compatível pelos dois métodos</span>`;
   if (metodos.includes('tfidf')) return '<span class="selo-metodos tfidf">Compatível só pelo TF-IDF</span>';
   if (metodos.includes('sbert')) return '<span class="selo-metodos sbert">Compatível só pelo SBERT</span>';
   return '<span class="selo-metodos nenhum">Não compatível</span>';

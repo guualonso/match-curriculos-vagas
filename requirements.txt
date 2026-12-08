@@ -26,11 +26,11 @@ pydantic==2.9.2
 pydantic-settings==2.5.2
 
 # Sentence-BERT
-sentence-transformers
-torch
+sentence-transformers[train]==3.1.1
+torch==2.5.1
 
 # Planilhas (gabarito)
-openpyxl
+openpyxl==3.1.5
 
 # Testes
-pytest
+pytest==8.3.3

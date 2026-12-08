@@ -1,7 +1,8 @@
+import { icone } from './icones.js';
 export function renderBreakdown(r) {
   if (!r.tfidf_score && !r.skills_score) return '';
   const warn = r.warning
-    ? `<div class="breakdown-warn">⚠️ ${r.warning}</div>`
+    ? `<div class="breakdown-warn">${icone('triangle-alert')} ${r.warning}</div>`
     : '';
   return `
     <div class="breakdown-row">
@@ -17,19 +18,19 @@ export function renderSkillsGrid(r) {
   return `
     <div class="skills-grid">
       <div class="skills-group matching">
-        <h4>✅ Em comum (${ms.length})</h4>
+        <h4>${icone('check')} Em comum (${ms.length})</h4>
         <div class="skill-tags">
           ${ms.length ? ms.map(s => `<span class="tag tag-matching">${s}</span>`).join('') : '<span class="tag-empty">—</span>'}
         </div>
       </div>
       <div class="skills-group missing">
-        <h4>❌ Ausentes (${mis.length})</h4>
+        <h4>${icone('x')} Ausentes (${mis.length})</h4>
         <div class="skill-tags">
           ${mis.length ? mis.map(s => `<span class="tag tag-missing">${s}</span>`).join('') : '<span class="tag-empty">Nenhuma</span>'}
         </div>
       </div>
       <div class="skills-group extra">
-        <h4>➕ Extras (${ex.length})</h4>
+        <h4>${icone('plus')} Extras (${ex.length})</h4>
         <div class="skill-tags">
           ${ex.length ? ex.map(s => `<span class="tag tag-extra">${s}</span>`).join('') : '<span class="tag-empty">—</span>'}
         </div>

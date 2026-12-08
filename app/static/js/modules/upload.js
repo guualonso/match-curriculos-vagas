@@ -1,7 +1,12 @@
+import { icone } from './icones.js';
 import { show, hide, showToast } from './ui.js';
 
 const EXTS  = ['pdf', 'docx', 'txt'];
-export const ICONS = { pdf: '📕', docx: '📘', txt: '📄' };
+export const ICONS = {
+  pdf: icone('file-text', 'arquivo-pdf'),
+  docx: icone('file-text', 'arquivo-docx'),
+  txt: icone('file-text', 'arquivo-txt'),
+};
 
 export function validarExtensao(arquivo) {
   const ext = arquivo.name.split('.').pop().toLowerCase();
@@ -24,7 +29,7 @@ export function setupUploadSimples(dropId, inputId, iconId, nameId, removeId, on
     const ext = validarExtensao(f);
     if (!ext) { showToast('Formato não suportado.', 'error'); return; }
     arquivo = f;
-    if (icon) icon.textContent = ICONS[ext] || '📄';
+    if (icon) icon.innerHTML = ICONS[ext] || ICONS.txt;
     if (name) name.textContent = f.name;
     hide(drop);
     if (info) show(info);

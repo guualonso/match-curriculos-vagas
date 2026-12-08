@@ -1,3 +1,4 @@
+import { icone } from './icones.js';
 import { qs, showToast } from './ui.js';
 import { apiFetch, fetchHistory } from './api.js';
 import { renderSeloMetodos } from './resultados.js';
@@ -166,15 +167,15 @@ function criarLinha(par) {
 
     <div class="hr-detail" hidden>
       <div class="skills-group matching">
-        <h4>✅ Em comum (${skillsEmComum.length})</h4>
+        <h4>${icone('check')} Em comum (${skillsEmComum.length})</h4>
         <div class="skill-tags">${renderTags(skillsEmComum, 'tag-matching')}</div>
       </div>
       <div class="skills-group missing">
-        <h4>❌ Ausentes na vaga (${skillsAusentes.length})</h4>
+        <h4>${icone('x')} Ausentes na vaga (${skillsAusentes.length})</h4>
         <div class="skill-tags">${renderTags(skillsAusentes, 'tag-missing')}</div>
       </div>
       <div class="skills-group extra">
-        <h4>➕ Extras no currículo (${skillsExtras.length})</h4>
+        <h4>${icone('plus')} Extras no currículo (${skillsExtras.length})</h4>
         <div class="skill-tags">${renderTags(skillsExtras, 'tag-extra')}</div>
       </div>
     </div>`;

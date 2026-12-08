@@ -1,3 +1,4 @@
+import { icone } from './icones.js';
 import { qs, qsa, show, hide, showToast, formatarTempo } from './ui.js';
 import { uploadAndMatch, quickMatch } from './api.js';
 import { renderSkillsGrid } from './render.js';
@@ -35,10 +36,10 @@ function renderizarListaArquivos() {
     const ext = f.name.split('.').pop().toLowerCase();
     return `
       <div class="file-item" id="fi-${f.name.replace(/\W/g, '_')}">
-        <span class="file-item-icon">${ICONS[ext] || '📄'}</span>
+        <span class="file-item-icon">${ICONS[ext] || ICONS.txt}</span>
         <span class="file-item-name">${f.name}</span>
         <span class="file-item-status aguardando">Aguardando</span>
-        <button class="file-item-remove" data-nome="${f.name}" title="Remover">✕</button>
+        <button class="file-item-remove" data-nome="${f.name}" title="Remover">${icone('x')}</button>
       </div>`;
   }).join('');
 
@@ -67,17 +68,17 @@ export function atualizarTempoEstimado() {
   if (badgeTempo) {
     badgeTempo.innerHTML = total > 0
       ? `Sistema: ~${formatarTempo(tempoSistema)} · Manual: ~${formatarTempo(tempoManual)}`
-      : '⏱️ Tempo estimado: —';
+      : 'Tempo estimado: —';
   }
 
   const box = qs('#tempo-manual');
   if (box && total > 0) {
     box.innerHTML = `
-      <div class="tempo-linha"><span>📄 Currículos selecionados:</span><strong>${nCurriculos}</strong></div>
-      <div class="tempo-linha"><span>📋 Vagas para comparar:</span><strong>${nVagas}</strong></div>
-      <div class="tempo-linha"><span>🔢 Total de comparações:</span><strong>${total}</strong></div>
-      <div class="tempo-linha"><span>🤖 Tempo estimado (sistema):</span><strong>~${formatarTempo(tempoSistema)}</strong></div>
-      <div class="tempo-linha"><span>👤 Tempo estimado (manual, 20 min/currículo):</span><strong>~${formatarTempo(tempoManual)}</strong></div>`;
+      <div class="tempo-linha"><span>${icone('file-text')} Currículos selecionados:</span><strong>${nCurriculos}</strong></div>
+      <div class="tempo-linha"><span>${icone('briefcase')} Vagas para comparar:</span><strong>${nVagas}</strong></div>
+      <div class="tempo-linha"><span>${icone('hash')} Total de comparações:</span><strong>${total}</strong></div>
+      <div class="tempo-linha"><span>${icone('cpu')} Tempo estimado (sistema):</span><strong>~${formatarTempo(tempoSistema)}</strong></div>
+      <div class="tempo-linha"><span>${icone('user')} Tempo estimado (manual, 20 min/currículo):</span><strong>~${formatarTempo(tempoManual)}</strong></div>`;
     show(box);
   }
 }

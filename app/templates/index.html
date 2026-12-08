@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Currículo Job Matcher</title>
   <link rel="stylesheet" href="/static/css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2.5'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/></svg>" />
 </head>
 <body>
 
@@ -36,11 +36,11 @@
 
       <div class="stats-bar">
         <div class="stat-pill">
-          <span class="stat-pill-icon">📋</span>
+          <span class="stat-pill-icon" data-icone="briefcase"></span>
           <span id="total-vagas-badge">— vagas cadastradas</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-pill-icon">⏱️</span>
+          <span class="stat-pill-icon" data-icone="timer"></span>
           <span id="tempo-estimado-badge">Tempo estimado: —</span>
         </div>
       </div>
@@ -48,10 +48,10 @@
       <div class="two-col">
 
         <div class="card">
-          <h2 class="card-title">📄 Currículos</h2>
+          <h2 class="card-title"><span data-icone="file-text"></span> Currículos</h2>
 
           <div id="drop-zone" class="drop-zone">
-            <div class="drop-icon">☁️</div>
+            <div class="drop-icon" data-icone="cloud-upload"></div>
             <p>Arraste um ou mais arquivos aqui ou</p>
             <label class="btn btn-outline" for="file-input">Selecionar arquivos</label>
             <input id="file-input" type="file" accept=".pdf,.docx,.txt" multiple hidden />
@@ -89,7 +89,7 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">⚡ Match Rápido (texto)</h2>
+          <h2 class="card-title"><span data-icone="zap"></span> Match Rápido (texto)</h2>
           <p class="card-subtitle">Teste sem fazer upload — cole o texto diretamente.</p>
           <div class="form-group">
             <label for="quick-resume">Texto do currículo</label>
@@ -134,7 +134,7 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">📋 Vaga</h2>
+        <h2 class="card-title"><span data-icone="briefcase"></span> Vaga</h2>
         <div class="form-group">
           <label for="filtro-vagas">Buscar vaga</label>
           <input id="filtro-vagas" type="text" placeholder="Filtre pelo título ou pela empresa…" />
@@ -179,13 +179,13 @@
       </div>
       <div class="stats-bar">
         <div class="stat-pill">
-          <span class="stat-pill-icon">📋</span>
+          <span class="stat-pill-icon" data-icone="briefcase"></span>
           <span id="total-vagas-jobs">Carregando…</span>
         </div>
       </div>
       <div class="two-col">
         <div class="card">
-          <h2 class="card-title">➕ Nova Vaga</h2>
+          <h2 class="card-title"><span data-icone="plus"></span> Nova Vaga</h2>
           <div class="form-group">
             <label for="job-title">Título <span class="required">*</span></label>
             <input id="job-title" type="text" placeholder="Ex: Desenvolvedor Python Pleno" />
@@ -216,8 +216,8 @@
         </div>
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">📋 Vagas Cadastradas</h2>
-            <button id="btn-refresh-jobs" class="btn-icon" title="Atualizar">🔄</button>
+            <h2 class="card-title"><span data-icone="briefcase"></span> Vagas Cadastradas</h2>
+            <button id="btn-refresh-jobs" class="btn-icon" title="Atualizar" data-icone="refresh-cw"></button>
           </div>
           <div id="jobs-list" class="jobs-list">
             <p class="empty-state">Carregando vagas…</p>
@@ -233,15 +233,15 @@
       </div>
       <div class="stats-bar">
         <div class="stat-pill">
-          <span class="stat-pill-icon">📄</span>
+          <span class="stat-pill-icon" data-icone="file-text"></span>
           <span id="total-curriculos">Carregando…</span>
         </div>
       </div>
       <div class="two-col">
         <div class="card">
-          <h2 class="card-title">➕ Novo Currículo</h2>
+          <h2 class="card-title"><span data-icone="file-plus"></span> Novo Currículo</h2>
           <div class="drop-zone">
-            <div class="drop-icon">📄</div>
+            <div class="drop-icon" data-icone="file-plus"></div>
             <label class="btn btn-outline" for="resume-file">Selecionar arquivo</label>
             <input id="resume-file" type="file" accept=".pdf,.docx,.txt" hidden />
             <p id="resume-file-name" class="drop-hint">PDF, DOCX ou TXT. As habilidades são extraídas no cadastro.</p>
@@ -251,8 +251,8 @@
         </div>
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">📄 Currículos Cadastrados</h2>
-            <button id="btn-refresh-resumes" class="btn-icon" title="Atualizar">🔄</button>
+            <h2 class="card-title"><span data-icone="file-text"></span> Currículos Cadastrados</h2>
+            <button id="btn-refresh-resumes" class="btn-icon" title="Atualizar" data-icone="refresh-cw"></button>
           </div>
           <div class="form-group">
             <input id="filtro-curriculos" type="text" placeholder="Filtre pelo nome do arquivo ou pelo ID…" />

@@ -1,3 +1,4 @@
+import { icone } from './icones.js';
 import { qs, show, hide, showToast } from './ui.js';
 import { fetchResumes, uploadResume, deleteResumeApi } from './api.js';
 import { abrirHistoricoDoCurriculo } from './historico.js';
@@ -39,8 +40,8 @@ function renderLista() {
           </div>
         </div>
         <div class="acoes-item">
-          <button class="btn-icon btn-historico-curriculo" data-id="${curriculo.id}" title="Ver histórico de análises">🕘</button>
-          <button class="btn-icon btn-delete-curriculo" data-id="${curriculo.id}" title="Remover">🗑️</button>
+          <button class="btn-icon btn-historico-curriculo" data-id="${curriculo.id}" title="Ver histórico de análises">${icone('history')}</button>
+          <button class="btn-icon btn-delete-curriculo" data-id="${curriculo.id}" title="Remover">${icone('trash-2')}</button>
         </div>
       </div>`;
   }).join('');
@@ -92,7 +93,7 @@ async function cadastrarCurriculo() {
     const curriculo = await uploadResume(arquivo);
     mensagem.textContent = idsAntes.has(curriculo.id)
       ? `Este currículo já estava cadastrado (ID #${curriculo.id}).`
-      : `✅ Currículo cadastrado com o ID #${curriculo.id}.`;
+      : `Currículo cadastrado com o ID #${curriculo.id}.`;
     mensagem.className = 'msg msg-success';
     show(mensagem);
     qs('#resume-file').value = '';

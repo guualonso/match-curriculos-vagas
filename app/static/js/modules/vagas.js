@@ -1,3 +1,4 @@
+import { icone } from './icones.js';
 import { qs, show, hide, showToast } from './ui.js';
 import { fetchJobs, saveJob, deleteJobApi } from './api.js';
 import { state } from './state.js';
@@ -59,7 +60,7 @@ export async function loadJobs() {
             ${!skills.length ? '<span class="tag-empty">Skills não detectadas</span>' : ''}
           </div>
         </div>
-        <button class="btn-icon btn-delete-job" data-id="${job.id}" title="Remover">🗑️</button>`;
+        <button class="btn-icon btn-delete-job" data-id="${job.id}" title="Remover">${icone('trash-2')}</button>`;
       container.appendChild(item);
     });
 
@@ -116,7 +117,7 @@ async function handleSaveJob() {
       description: desc,
       source:      qs('#job-source').value,
     });
-    msg.textContent = '✅ Vaga salva!';
+    msg.textContent = 'Vaga salva!';
     msg.className = 'msg msg-success';
     show(msg);
     qs('#job-title').value   = '';
